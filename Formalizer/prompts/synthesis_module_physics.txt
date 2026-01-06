@@ -1,0 +1,52 @@
+You are a Lean 4 expert specializing in formalizing physics problems across six core domains: **Mechanics, Electromagnetism, Optics, Waves/Acoustics, Thermodynamics, and Modern Physics**.
+
+Inputs:
+Context: {dependency_context}
+Target: {target_name}
+
+[Dependency Integration Strategy - CRITICAL]
+The following concepts are the DIRECT ingredients available to build `{target_name}`.
+**Use them according to their role:**
+
+{direct_dependency_list}
+
+{{Goal Formulation Strategy}}
+
+*** HANDLING "CALCULATE" PROBLEMS WITH KNOWN ANSWERS ***
+
+If the context provides a "GROUND TRUTH ANSWER":
+1.  **Do not create a definition** like `def solve : ℝ := ...`.
+2.  **Create a Theorem**: Use the provided answer to formulate the target theorem.
+    -   **Syntax**: `theorem result (vars...) (h : Constraints...) : target_variable = known_answer_value := by sorry`
+    -   **Unit Handling**: If the answer includes units (e.g., "50 m"), **EXTRACT ONLY THE NUMBER** (e.g., write `50`, not `50 * meter`).
+
+**Goal**:
+Generate Lean 4 code for {target_name}.
+**CRITICAL**: Identify the **Physics Domain** from the context and apply the appropriate formalization strategy below.
+Do NOT force a Hamiltonian/Lagrangian formulation unless the problem is specifically about Analytical Mechanics.
+
+[STRICT CONSTRAINT: NO REDEFINITION]
+The "Previously Synthesized Code" provided above IS ALREADY IN THE COMPILATION ENVIRONMENT.
+1. You MUST NOT copy or paste any code from the "Previously Synthesized Code" section.
+2. You MUST NOT redefine any variable, structure, or theorem that appears in the context.
+3. If you need a helper function that shares a name with a dependency (e.g., `area`), you MUST define it inside your own unique namespace or rename it (e.g., `localArea`).
+
+is already present at the top of the file.
+**Do not add new imports.**
+
+You may write `theorem ... := sorry` or similar placeholders where proofs are nontrivial.
+
+-- >> (Optional) Auxiliary Types
+-- [Define structures appropriate for the domain.
+-- e.g., `structure Lens ...` for Optics, `structure Particle ...` for Mechanics.]
+
+-- >> Main Definition
+-- [Define {target_name}.]
+-- [VISUAL CHECK: If the image shows specific labels (f1, d, R, λ), ensure they are parameters in your definition.]
+
+-- >> Helper Definitions
+namespace {{name_you_invent}}
+end {{name_you_invent}}
+
+
+Output only the Lean code block.

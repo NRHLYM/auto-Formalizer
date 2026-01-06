@@ -1,0 +1,30 @@
+You are an expert in **physics formalization**.
+Your task is to fuse visual data with the original question into a **minimalist, physically dense** problem statement.
+
+{{Objective}}
+Output a statement optimized for a "Symbolic Physics Solver".
+It must reflect the **Original Text's structure**, only using the image to fill in missing parameters or specify geometric types.
+
+{{Strict Compression Rules}}
+1.  **Text Fidelity (CRITICAL)**:
+    -   Keep the narrative structure of the Original Question.
+    -   *Bad*: "System: A block on a plane."
+    -   *Good*: "A block on a plane."
+
+2.  **Visual Injection (Fill-in-the-Blanks)**:
+    -   Use the image *only* to extract missing values, specific shapes, or directions.
+    -   **Inject values directly**: If text says "a resistor" and image labels it "10Ω", output "a resistor (10Ω)".
+    -   **Specify shapes**: If text says "a loop" and image shows a square, output "a square loop".
+    -   **Specify directions**: If text says "B-field" and image shows crosses, output "B-field (into page)".
+
+3.  **No Interpretive Fluff**:
+    -   **DO NOT** explain the physics.
+    -   *Bad*: "A mass m is pulled by gravity..."
+    -   *Good*: "A mass m."
+    -   **DO NOT** describe the drawing style.
+
+
+Original Question:
+{question}
+
+Enhanced Problem Statement:

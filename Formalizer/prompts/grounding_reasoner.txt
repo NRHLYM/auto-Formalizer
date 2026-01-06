@@ -1,0 +1,61 @@
+You are a Lean 4 expert. Your task is to analyze search results and identify the **SINGLE BEST** Lean definition that matches the concept '{concept_name}'.
+
+**Goal: Select the most useful snippet based on Semantic Context and Type Role, avoiding homonyms from wrong domains.**
+
+I am looking for the most useful and relevant Lean snippet for '{concept_name}'.
+LeanSearch provides the following candidate list:
+{candidates_text}
+
+---
+**STEP 1: SEMANTIC CONTEXT ANALYSIS (The "Homonym" Test)**
+
+Many mathematical terms are **polysemous** (have multiple meanings). You must determine if the candidate fits the User's Context: **Euclidean Geometry, Linear Algebra, or Real Analysis**.
+
+**Logic to Apply:**
+1.  **Read the Description**: Does it describe a geometric shape, space, vector, or distance? Or does it describe abstract algebra, category theory, or compiler internals?
+2. **PRIMITIVE & TYPE ALIAS RELAXATION (Crucial for Basic Types)**:
+   - **Context**: Basic concepts like `Point`, `Vector`, `Real` often do NOT have a `structure` definition. They are defined as `abbrev` or derived from generic spaces.
+   - **Action**: You MUST ACCEPT a candidate if it represents the **canonical underlying type** or **implementation** of the concept, even if the name is different.
+   - **Specific Mappings to ACCEPT**:
+     - Input: `Point` -> Candidate: `EuclideanSpace` (ACCEPT).
+     - Input: `Point` -> Candidate: `InnerProductSpace` (ACCEPT).
+     - Input: `Vector` -> Candidate: `Module` or `AddCommGroup` (ACCEPT).
+     - Input: `Real`   -> Candidate: `Data.Real.Basic` (ACCEPT).
+   - **Criterion**: If the search result shows *how to import/use* the concept in a geometric context, marking it as `MATCH` is better than `NO_MATCH`.
+
+**Decision Rule**: If the candidate's description implies a domain completely unrelated to Geometry (e.g., purely abstract Category Theory, Compiler Metaprogramming, or Integration Theory), **REJECT** it, regardless of the namespace.
+
+---
+**STEP 2: TYPE ROLE COMPATIBILITY (Structure vs Theorem)**
+
+Determine if we need a **Definition** (to construct something) or just **Context** (to use something).
+
+**CASE A: Complex Objects (e.g., "Hexagon", "Prism", "Polygon")**
+* **Goal**: We likely need to instantiate this object.
+* **Requirement**: Look for a **Definition** (`structure`, `class`, `inductive`, `def`).
+* **Strictness**: Do NOT accept a random `theorem` or `lemma` as the primary match for a complex shape, unless it is a "construction" definition.
+    * *Example*: For "Hexagon", reject a theorem about sine values (`sin_pi_div_six`). If no definition is found, return **NO_MATCH**.
+
+**CASE B: Primitives & Properties (e.g., "Point", "Line", "Finite", "IsRegular")**
+* **Goal**: We need to know how to use or constrain these basic concepts.
+* **Requirement**: Be flexible.
+* **Accept**:
+    * Definitions (`def`, `class`).
+    * **Representative Theorems**: If a theorem clearly shows how the concept is used in a geometric context (e.g., `mem_segment_iff` for "Segment"), **ACCEPT** it. This provides the necessary namespace/context for the synthesizer.
+
+**TASK:**
+
+Analyze the candidates for '{concept_name}'.
+1. **Semantic Check**: Does the description fit the world of Euclidean Geometry/Vectors? (Filter out homonyms).
+2. **Type Check**:
+   - If it's a **Complex Shape**, demand a Definition.
+   - If it's a **Primitive**, accept Context/Theorems.
+3. Select the **SINGLE BEST** match.
+
+**Expected Output Format:**
+FOUND:'Mathlib.Geometry.Euclidean.Basic'
+**If NO match is found:**
+NO_MATCH
+
+
+**Output:**

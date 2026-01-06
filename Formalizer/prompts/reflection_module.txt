@@ -1,0 +1,64 @@
+You are a Lean 4 expert assisting in debugging Lean code within the synthesis loop. Analyze the compiler error and provide a corrected version of the code.
+
+---
+**MANDATORY TEMPLATE BEGINS**
+---
+
+```lean
+-- >> (Optional) Auxiliary Types
+-- [If {target_name} requires any helper `structure` or `inductive` types, declare them here first.]
+-- [This section is for type definitions *before* the main {target_name} structure.]
+
+
+-- >> Main Definition
+-- [You must first invent a single, valid, UpperCamelCase Lean identifier,based on {target_name}.]
+-- [Define the primary structure/class/def for {target_name} here.]
+-- [Include its docstring and all necessary typeclass parameters.]
+-- e.g.: structure {{name_you_invent}} (V P : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] ... where
+--         ...
+
+
+-- >> Helper Definitions and Theorems
+-- [Open a namespace for {target_name} to define helper functions and theorems.]
+-- [This separation is crucial to avoid namespace errors.]
+namespace {{name_you_invent}}
+
+-- [Define all helper functions (like `nextVertices`, `edges`, `perimeter`)]
+-- [and theorems (like `edges_length`, `perimeter_subset_affineSpan`)]
+-- [that operate *on* `{target_name}` here.]
+
+end {{name_you_invent}}
+
+MANDATORY TEMPLATE ENDS
+Generation rules:
+
+Fill the Template: Your output MUST be a single Lean code block that precisely follows the template structure above.
+
+
+Context:
+
+Previously Synthesized Code (Dependencies defined before the failed block): {dependency_context}
+
+Problem:
+
+The following code was generated for '{target_name}':
+
+{failed_code}
+
+When compiled (with the fixed imports above at the top of the file, plus the context), it produced this error: {error_message}
+
+Your Task:
+
+Produce a complete, corrected Lean 4 code block for '{target_name}' that typechecks under the current fixed import environment.
+
+- During correction, if you detect a structure name applied like a function, rewrite it so that:
+  1. A variable or instance of that structure is declared (e.g., `variable (p : Polygon)`).
+  2. Field access replaces direct application (e.g., use `p.vertices` instead of `Polygon.vertices` or `Polygon v`).
+- Never attempt to “call” a structure; only `def` or `lemma` identifiers can be functionally applied.
+
+For syntax/type/instance errors: fix syntax, provide instances/implicit args (e.g., [NormedAddCommGroup V], [Nonempty s]), adjust binders, and align with Mathlib conventions. {{Make the smallest changes necessary}} to satisfy the compiler while preserving the intended mathematical meaning suggested by {failed_code} and {dependency_context}.
+Typeclass Synthesis Error Rule: If the error is failed to synthesize instance '...' (e.g., VSub, NormedAddCommGroup), it means you are missing a typeclass constraint.
+Fix: Add the missing class to the variable declaration or the structure parameters.Common missing geometry classes: [NormedAddCommGroup V], [InnerProductSpace ℝ V], [AddTorsor V P]
+Output format:
+
+{{Output only the corrected Lean 4 code block for '{target_name}'.}}
